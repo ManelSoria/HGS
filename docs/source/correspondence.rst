@@ -124,7 +124,7 @@ Database and species-level counterparts
      - Bracketed root search. Both accept omitted or partial solver settings. An unbracketed root raises a MATLAB error and returns flag -2 in Python.
    * - ``HGSparamFmincon``
      - ``hgs_eq.parameters_min``
-     - MATLAB returns fmincon arrays. Python returns SciPy bounds and an equality constraint.
+     - See :ref:`element-balance-constraints` for the solver-specific outputs.
    * - ``HGSmendeliev``
      - ``definitions.Mendeley``
      - Element symbols map to molar masses in g/mol.
@@ -134,3 +134,30 @@ Database and species-level counterparts
    * - ``HGSresetDataBase``
      - ``data.download, HGSData.save``
      - The MATLAB script rebuilds and saves the database. Python separates construction and saving.
+
+.. _element-balance-constraints:
+
+Constraints for Gibbs energy minimisation
+-----------------------------------------
+
+Each column of ``Aeq`` represents a species in input order. Each row represents
+an element. Its entries count the atoms of that element in each species.
+For initial mole amounts ``n0``, the conserved elemental totals are
+``beq = Aeq @ n0`` (mol of atoms).
+
+.. list-table::
+   :header-rows: 1
+
+   * - Constraint
+     - MATLAB (``HGSparamFmincon``)
+     - Python (``parameters_min``)
+   * - Element conservation
+     - ``Aeq`` and ``beq`` impose ``Aeq * n = beq``.
+     - The ``linear`` dictionary has type ``eq``. Its function returns
+       ``Aeq @ n - beq``, which must be zero.
+   * - Species mole amounts
+     - ``lb`` is zero for every species. An empty ``ub`` leaves the upper bound open.
+     - The SciPy ``bounds`` object sets every lower bound to zero and every upper bound to infinity.
+   * - Linear inequalities
+     - ``A`` and ``b`` are empty.
+     - The solver receives no inequality constraint.
