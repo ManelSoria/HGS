@@ -113,9 +113,12 @@ Database and species-level counterparts
    * - ``HGScv(Cp)``
      - ``hgs.cv(Cp)``
      - Both return molar Cv in kJ/(mol K). Python's ``HGSData.cv(id, T)`` also computes Cp from the species data.
-   * - ``HGSh, HGSs, HGSg``
-     - ``HGSData.h, HGSData.s, HGSData.g``
-     - MATLAB takes coefficients or previously computed properties. Python reads coefficients from the database.
+   * - ``HGSh, HGSs``
+     - ``HGSData.h, HGSData.s``
+     - MATLAB takes polynomial coefficients. Python reads them from the database.
+   * - ``HGSg(S, H, T)``
+     - ``hgs.g(S, H, T)``
+     - Both return molar Gibbs energy in kJ/mol. Python's ``HGSData.g(id, T, P, Pref=1.0)`` computes entropy and enthalpy for a species.
    * - ``HGSr``
      - ``R``
      - MATLAB initialises a global. Python exports the constant in kJ/(mol K).
