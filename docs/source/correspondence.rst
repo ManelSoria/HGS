@@ -75,7 +75,8 @@ Calling differences
 * MATLAB database indices start at one. Python indices start at zero. Pass
   species names when transferring an example between languages.
 * MATLAB returns each requested mixture property as a separate output.
-  Python returns a list, including when a single property is requested.
+  Python returns a scalar for one requested property and a list for several.
+  Omitting the keys returns a list of all nine properties.
 * Both reaction temperature functions return temperature, species, amounts and solver status.
   Their sixth input accepts temperature search settings.
 * Both isentropic functions take the flow model, outlet constraint and target in
