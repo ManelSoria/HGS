@@ -113,8 +113,11 @@ Database and species-level counterparts
    * - ``HGScv(Cp)``
      - ``hgs.cv(Cp)``
      - Both return molar Cv in kJ/(mol K). Python's ``HGSData.cv(id, T)`` also computes Cp from the species data.
-   * - ``HGSh, HGSs``
-     - ``HGSData.h, HGSData.s``
+   * - ``HGSh(a, T)``
+     - ``hgs.h(a, T)``
+     - Both take NASA polynomial coefficients and temperature in K and return molar enthalpy in kJ/mol. Python's ``HGSData.h(id, T)`` selects the coefficients for the species and temperature.
+   * - ``HGSs``
+     - ``HGSData.s``
      - MATLAB takes polynomial coefficients. Python reads them from the database.
    * - ``HGSg(S, H, T)``
      - ``hgs.g(S, H, T)``
