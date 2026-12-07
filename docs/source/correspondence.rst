@@ -139,9 +139,9 @@ Database and species-level counterparts
    * - ``HGSmendeliev``
      - ``definitions.Mendeley``
      - Element symbols map to molar masses in g/mol.
-   * - ``HGSelements``
-     - ``HGSData``
-     - Read element symbols and atom counts from the ena and nat fields for one species.
+   * - ``HGSelements(name)``
+     - ``hgs.elements(name)``
+     - Both accept one species name or index and return element symbols followed by the corresponding atom counts per molecule, in database order.
    * - ``HGSresetDataBase``
      - ``data.download, HGSData.save``
      - The MATLAB script rebuilds and saves the database. Python separates construction and saving.
