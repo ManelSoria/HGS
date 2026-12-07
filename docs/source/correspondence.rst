@@ -117,8 +117,8 @@ Database and species-level counterparts
      - ``R``
      - MATLAB initialises a global. Python exports the constant in kJ/(mol K).
    * - ``HGSeqcond``
-     - ``hgs_solver.hgs_solver``
-     - Temperature at specified enthalpy or entropy. The Python helper takes species indices.
+     - ``hgs.eqcond``
+     - Temperature at specified total enthalpy or entropy. Both accept species names or indices and return temperature, species, amounts and solver status.
    * - ``HGSsecant``
      - ``hgs_secant.hgs_secant``
      - Bracketed root search with composition passed through the residual.
