@@ -76,16 +76,20 @@ Calling differences
   species names when transferring an example between languages.
 * MATLAB returns each requested mixture property as a separate output.
   Python returns a list, including when a single property is requested.
-* MATLAB returns temperature, species, amounts and status from ``HGStp``.
-  Python returns temperature, amounts, species and status from ``hgs.Tp``.
-* MATLAB returns temperature, species, amounts, the complementary outlet
-  quantity and status from ``HGSisentropic``. Python returns temperature,
-  amounts, species, velocity, the complementary quantity and status.
-  The complementary quantity is Mach number for a prescribed pressure and
-  pressure in bar for a prescribed Mach number.
-* MATLAB expands a named mixture into species and amounts. Python also
-  takes and returns temperatures. Pass an explicit ``HGSData`` instance
-  when several Python calls need to use the same custom mixture.
+* Both reaction temperature functions return temperature, species, amounts and solver status.
+  Their sixth input accepts temperature search settings.
+* Both isentropic functions take the flow model, outlet constraint and target in
+  positions five to seven. The two optional settings that follow control the
+  temperature and pressure searches, respectively. Both return temperature,
+  species, amounts, the complementary outlet quantity, solver status and
+  velocity (m/s). The complementary quantity is Mach number for a prescribed
+  pressure and pressure (bar) for a prescribed Mach number.
+* Both rebuild functions accept species and amounts and return the expanded
+  species and amounts. Mixture addition and removal update the active database
+  in place. Python accepts an explicit database through the final keyword
+  argument ``hgs_data``.
+* In Python, looking up one name returns one index. Looking up a list of names
+  returns a list, including for a list containing a single name.
 
 Database and species-level counterparts
 ---------------------------------------

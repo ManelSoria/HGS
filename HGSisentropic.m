@@ -1,4 +1,4 @@
-function [Tp,species,n,V2,flag] = HGSisentropic(species,n0,T0,P0,Fro_Shift,typeexit,V1,options1,options2)
+function [Tp,species,n,V2,flag,v2] = HGSisentropic(species,n0,T0,P0,Fro_Shift,typeexit,V1,options1,options2)
 % Expand a mixture isentropically to a specified pressure or Mach number.
 %
 % :param species: Species names or one-based database indices in composition order.
@@ -16,7 +16,8 @@ function [Tp,species,n,V2,flag] = HGSisentropic(species,n0,T0,P0,Fro_Shift,typee
 % :returns: Temperature (K), species, amounts (mol), complementary outlet quantity
 %     (Mach for P, pressure in bar for M) and solver status. The status flag is 1 on
 %     convergence, -1 at the iteration limit and -2 if the root is not bracketed. A
-%     failed outer pressure search gives -3 or -4.
+%     failed outer pressure search gives -3 or -4. The sixth output is outlet
+%     velocity (m/s).
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
   
@@ -65,11 +66,14 @@ elseif strcmpi(typeexit,'M')
     [V2,n,flag] = HGSsecant(@hastobeM,n0,options2);
     % Flag error return
     if flag~=1
-        Tp=[];n=[];V2=[];flag = flag-2;
+        Tp=[];n=[];V2=[];v2=[];flag = flag-2;
         return
     end    
     % T calculation
     [Tp,~,n,flag]=HGSeqcond(id,n,'S',S,V2,Fro_Shift,options1);
+    if nargout >= 6
+        v2 = V1 * HGSprop(id,n,Tp,V2,'a');
+    end
 else
     error('Typeexit is not accepted by this function. Only accepted P and M')
 end
@@ -87,8 +91,8 @@ end
             error('uhhh error in hastobeM HGSsecant failed flag=%d \n',flags);
         end
         [a,H2] = HGSprop(species,n,Tstar,Pstar,'a','H');   
-        v2=sqrt(2*1000*(h1-H2/m));
-        M1 = v2/a;
+        vtrial=sqrt(2*1000*(h1-H2/m));
+        M1 = vtrial/a;
         zeroM = V1 - M1;
         %fprintf('Pstar=%e Tstar=%e n(3)=%e V1(goal)=%e M=%e \n',Pstar,Tstar,n(3),V1,M1);
     end
