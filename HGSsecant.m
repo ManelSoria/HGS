@@ -6,10 +6,11 @@ function [Tp,n,flag] = HGSsecant(f,n0,options)
 % :param n0: Initial composition (mol).
 % :param options: Optional secant solver settings. xmin and xmax bound the root,
 %     maxiter limits iterations, and epsx and epsy set tolerances on the root and
-%     residual.
+%     residual. Defaults: xmin=300, xmax=4000, maxiter=200, epsx=5, epsy=1,
+%     fchange=50, info=0, dTp=100 and maxrange=1500.
 %
 % :returns: Root, composition at the root and solver status. The status flag is 1 on
-%     convergence, -1 at the iteration limit and -2 if the root is not bracketed.
+%     convergence and -1 at the iteration limit. An unbracketed root raises an error.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
 
