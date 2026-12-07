@@ -1,24 +1,8 @@
 function HGSr
-%**************************************************************************
-%
-% HGSr
-%
-%**************************************************************************
-% 
-% HGSr loads as global variable Universal R
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% R is load in the global workspace
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC     
+% Initialise the global gas constant R in kJ/(mol K).
+
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global R;
 if isempty(R) 

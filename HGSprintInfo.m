@@ -1,25 +1,9 @@
 function HGSprintInfo(species)
-%**************************************************************************
+% Print the elemental composition and molar mass of a species or the percentages of a mixture.
 %
-% HGSprintInfo(species)
-%
-%**************************************************************************
-% 
-% HGSprintInfo prints in the command window the info for a species
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> A single species
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Command Window Print
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :param species: One species or mixture name or index.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
     global HGSdata; HGSload();
     

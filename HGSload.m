@@ -1,24 +1,8 @@
 function HGSload
-%**************************************************************************
-%
-% HGSload 
-%
-%**************************************************************************
-% 
-% HGSload loads as global variable HGSdata
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% HGSdata is load in the global workspace
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% Load HGSdata.mat into the global HGSdata structure if it is not already loaded.
+
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global HGSdata;
 if ~isstruct(HGSdata) 

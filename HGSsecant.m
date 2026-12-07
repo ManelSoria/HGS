@@ -1,46 +1,17 @@
 function [Tp,n,flag] = HGSsecant(f,n0,options)
-%**************************************************************************
+% Find a bracketed root using secant and bisection steps.
 %
-% [Tp,n,flag] = HGSsecant(f,n0,options)
+% :param f: Function handle accepting a trial value and composition and returning
+%     the residual and updated composition.
+% :param n0: Initial composition (mol).
+% :param options: Optional secant solver settings. xmin and xmax bound the root,
+%     maxiter limits iterations, and epsx and epsy set tolerances on the root and
+%     residual.
 %
-%**************************************************************************
-%
-% HGSsecant solves a function using a combination of the secant method and
-% bisection method
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% f --> Function 
-% n0 --> [mol] Initial mixture
-% options --> Structure with the options for the secant method. 
-%                 .xmin [K] Temperature minimum for the solver;
-%                 .xmax [K] Temperature maximum for the solver;
-%                 .maxiter Max iterations for the solver;
-%                 .epsx Diferential T where the solver reachs the solution;
-%                 .epsy Diferential S where the solver reachs the solution;
-%                 .fchange T difference where secant method is
-%                          changed by bisection method;
-%                 .maxrange Max range to fit in a parabola
-%                 .info Detailed info == 1; No info == 0.
-%                 .dTp Improve the velocity with the approximation of
-%                 parabola. +- dTp
-%           struct('xmin',300,'xmax',6000,'maxiter',200,'epsx',0.1,'epsy',
-%                   1,'fchange',5,'info',0,'dTp',100,'maxrange',1500)
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Tp --> [K] Final temperature
-% n --> [mol] Final mixture
-% flag --> Solver error detection: 
-%                 1  Solver has reached the solution
-%                -1  Solver failed. Maximum iterations
-%                -2  Solver failed. Initial sign change not found
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Root, composition at the root and solver status. The status flag is 1 on
+%     convergence, -1 at the iteration limit and -2 if the root is not bracketed.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 %% Options
 

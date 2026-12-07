@@ -1,31 +1,14 @@
 function [A,b,Aeq,beq,lb,ub] = HGSparamFmincon(id,n0)
-%**************************************************************************
+% Build the constraints for Gibbs energy minimisation.
 %
-% [A,b,Aeq,beq,lb,ub] = HGSparamFmincon(id,n0)
+% :param id: Species indices in composition order.
+% :param n0: Initial amount of each species (mol). Include candidate products at
+%     zero mol.
 %
-%**************************************************************************
-%
-% HGSparamFmincon returns the parameters for fmincon solver
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% id --> Id of species
-% n0 --> [mol] Species mols
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% A --> fmincon A inequality matrix A*x < b
-% b --> fmincon b inequality vector A*x < b
-% A --> fmincon Aeq equality matrix Aeq*x = beq
-% b --> fmincon beq equality vector Aeq*x = beq
-% lb --> fmincon lb lower boundary limit
-% ub --> fmincon ub upper boundary limit
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Empty inequality matrix and vector, elemental balance matrix and totals,
+%     zero lower bounds and an empty upper bound.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 spec = length(id);
 global HGSdata;HGSload

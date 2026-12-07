@@ -1,29 +1,14 @@
 function [S] = HGSs(a,T,P,state)
-%**************************************************************************
+% Calculate molar entropy including the gas pressure correction.
 %
-% [S] = HGSs(a,T,P,state)
+% :param a: NASA polynomial coefficients for the applicable temperature interval.
+% :param T: Temperature (K).
+% :param P: Absolute pressure (bar).
+% :param state: Database phase code. 'G' selects the ideal gas pressure correction.
 %
-%**************************************************************************
-%
-% HGSh calculates the enthropy of a species using his Burcat coeficients
-% and temperature
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% a -->  Burcat coefficients
-% T --> [K] Temperature
-% P --> [bar] Pressure
-% state -->  State of the species
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% S --> [kJ/(mol*K)] Entropy
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Molar entropy (kJ/(mol K)).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global R; HGSr
 

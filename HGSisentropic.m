@@ -1,66 +1,24 @@
 function [Tp,species,n,V2,flag] = HGSisentropic(species,n0,T0,P0,Fro_Shift,typeexit,V1,options1,options2)
-%**************************************************************************
+% Expand a mixture isentropically to a specified pressure or Mach number.
 %
-% [Tp,species,n,V2,flag] = HGSisentropic(species,n0,T0,P0,Fro_Shift,
-%                                        typeexit,V1,options1,options2)
+% :param species: Species names or one-based database indices in composition order.
+% :param n0: Initial amount of each species (mol). Include candidate products at
+%     zero mol.
+% :param T0: Inlet temperature (K).
+% :param P0: Absolute inlet pressure (bar).
+% :param Fro_Shift: Composition model, 'Frozen' or 'Shifting' (local equilibrium).
+% :param typeexit: 'P' for outlet pressure or 'M' for outlet Mach number.
+% :param V1: Outlet pressure (bar) or Mach number according to typeexit.
+% :param options1: Optional temperature solver settings.
+% :param options2: Optional pressure solver settings for a specified outlet Mach
+%     number.
 %
-%**************************************************************************
-% 
-% HGSisentropic calculates the outlet variables for an isentropic expansion 
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or code of species
-% n0 --> [mols] Number of mols of each species
-% T0 --> [K] Initial temperature
-% P0 --> [bar] Inlet pressure
-% Fro_Shift --> Select between: 'Frozen' for frozen flow
-%                               'Shifting' for shifting flow
-% typeexit --> Entry type that defines the state of the input. 
-%               It can be 'P' or 'M'
-% V1 --> Value for type:'P'   V1=P [bar] output pressure
-%                       'M'   V1=M [] output Mach. Has to be >=1
-% options1 --> (optional) Structure with the options to be passed to HGSeqcond 
-%                  that solves for the temperature with HGSsecant. 
-%                 .xmin [K] Temperature minimum for the solver;
-%                 .xmax [K] Temperature maximum for the solver;
-%                 .maxiter Max iterations for the solver;
-%                 .epsx Diferential T where the solver reachs the solution;
-%                 .epsy Diferential S where the solver reachs the solution;
-%                 .fchange T difference where secant method is
-%                          changed by bisection method;
-%                 .maxrange Max range to fit in a parabola
-%                 .info Detailed info == 1; No info == 0.
-%                 .dTp Improve the velocity with the approximation of
-%                 parabola. +- dTp
-%           struct('xmin',300,'xmax',4000,'maxiter',50,'epsx',0.1,'epsy',0.5,
-%                   'fchange',5,'maxrange',1500,'info',0,'dTp',100)
-% options2 --> (optional) Structure with the options for HGSsecant to be 
-%              called here to solve for the Pressure
-%              struct('xmin',0.01,'xmax',<P0,'maxiter',50,'epsx',0.01,'epsy',0.01,
-%                   'fchange',1,'info',0)
-%
-%**************************************************************************
-% Outputs:
-%--------------------------------------------------------------------------
-% Tp --> [K] Exit temperature
-% species --> String or code of species
-% n --> [mols] Species c mols
-% V2 --> If typeexit 'P' ->[Mach] Mach of the mixture at a P
-%        If typeexit 'M' ->[bar] Pressure at the Mach
-% flag --> Solver error detection: 
-%                 1  Solver has reached the solution
-%                -1  Solver failed. Maximum iterations in T loop
-%                -2  Solver failed. Initial sign change not found in T loop
-%                Only for typeexit=='M'
-%                -3  Solver failed. Maximum iterations in P loop
-%                -4  Solver failed. Initial sign change not found in P loop
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Temperature (K), species, amounts (mol), complementary outlet quantity
+%     (Mach for P, pressure in bar for M) and solver status. The status flag is 1 on
+%     convergence, -1 at the iteration limit and -2 if the root is not bracketed. A
+%     failed outer pressure search gives -3 or -4.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
   
 
 global HGSdata; HGSload

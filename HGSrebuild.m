@@ -1,28 +1,12 @@
 function [species,n0] = HGSrebuild(species,n0)
-%**************************************************************************
+% Expand named mixtures and sum the amounts of repeated species.
 %
-% [species,n0] = HGSrebuild(species,n0)
+% :param species: Species names or one-based database indices in composition order.
+% :param n0: Amount of each input component (mol).
 %
-%**************************************************************************
-%
-% HGSrebuild transform the mixtures in to their species. It also transforms
-% the mols of the mixtures with the proportions assigned.
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or numbers of species
-% n0 --> [mols] Mols
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% species --> String of species
-% n0 --> [mols] Mols
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Expanded species and corresponding amounts (mol).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 
 
