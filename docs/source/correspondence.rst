@@ -107,9 +107,9 @@ Database and species-level counterparts
    * - ``HGSdataDownload``
      - ``data.download``
      - MATLAB writes a MAT file. Python returns a database for explicit saving.
-   * - ``HGScp``
-     - ``HGSData.cp``
-     - MATLAB takes polynomial coefficients and temperature. Python takes a species index and temperature.
+   * - ``HGScp(a, T)``
+     - ``hgs.cp(a, T)``
+     - Both take NASA polynomial coefficients and temperature in K and return molar Cp in kJ/(mol K). Python's ``HGSData.cp(id, T)`` selects the coefficients for the species and temperature.
    * - ``HGScv(Cp)``
      - ``hgs.cv(Cp)``
      - Both return molar Cv in kJ/(mol K). Python's ``HGSData.cv(id, T)`` also computes Cp from the species data.
