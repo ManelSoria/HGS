@@ -116,9 +116,11 @@ Database and species-level counterparts
    * - ``HGSh(a, T)``
      - ``hgs.h(a, T)``
      - Both take NASA polynomial coefficients and temperature in K and return molar enthalpy in kJ/mol. Python's ``HGSData.h(id, T)`` selects the coefficients for the species and temperature.
-   * - ``HGSs``
-     - ``HGSData.s``
-     - MATLAB takes polynomial coefficients. Python reads them from the database.
+   * - ``HGSs(a, T, P, state)``
+     - ``hgs.s(a, T, P, state, *, Pref=1.0)``
+     - Both return molar entropy in kJ/(mol K) and apply the pressure correction for gases at nonzero pressure.
+       MATLAB uses a reference pressure of 1 bar. Python defaults to 1 bar and accepts ``Pref`` by keyword.
+       Python's ``HGSData.s(id, T, P, Pref=1.0)`` selects the coefficients and phase for the species.
    * - ``HGSg(S, H, T)``
      - ``hgs.g(S, H, T)``
      - Both return molar Gibbs energy in kJ/mol. Python's ``HGSData.g(id, T, P, Pref=1.0)`` computes entropy and enthalpy for a species.
