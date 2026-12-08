@@ -132,27 +132,19 @@ end
 
 %% Cp
 if code(2)
-    cp_i = zeros(spec,1);
-     for ii=1:spec
-         [cp_i(ii)] = HGScp(a(ii,:),T);
-     end
+    cp_i = HGScp(a,T);
      cp = dot(n,cp_i);
 end
 
 %% Cv
 if code(3)
-    for ii=1:spec
-         [cv_i(ii)] = HGScv(cp_i(ii));
-     end
+    cv_i = HGScv(cp_i);
      cv = dot(n,cv_i);
 end
 
 %% H
 if code(4)
-    h_i = zeros(spec,1);
-    for ii=1:spec
-        h_i(ii) = HGSh(a(ii,:),T);
-    end
+    h_i = HGSh(a,T);
     h = dot(n,h_i);
 end
 
