@@ -45,7 +45,17 @@ end
 % [n,Gmin,exitflag] = fmincon(fun,x0,A,b,Aeq,beq,lb,ub,nonlcon,options)
 
 % Function: fun. 
-minG = @(n) HGSprop(id,n,T,P,'G');
+global R; HGSr
+% The mixing term below applies only to gas species.
+if ~all(strcmp(HGSdata.state(id),'G'))
+    error('Ups,.. Right now entropy can be calculated only for gas mixtures')
+end
+H  = zeros(numel(id),1);
+S0 = zeros(numel(id),1);
+for ii=1:numel(id)
+    [H(ii),S0(ii)] = HGSprop(id(ii),1,T,1,'H','S');
+end
+minG = @(n) mixtureGibbs(n,H,S0,T,P,R);
 
 % Parameters
 [A,b,Aeq,beq,lb,ub] = HGSparamFmincon(id,n0);
@@ -58,4 +68,14 @@ if flag~=1 && flag~=2
     error('Ups,... fmincon has failed in HGSeq.')
 end
 
+end
+
+function G = mixtureGibbs(n,H,S0,T,P,R)
+n = n(:);
+partial = P*n/sum(n);
+% Zero partial pressure skips the pressure correction in HGSs.
+logp = zeros(size(n));
+active = partial ~= 0;
+logp(active) = log(partial(active));
+G = dot(n,H - T*(S0 - R*logp));
 end
