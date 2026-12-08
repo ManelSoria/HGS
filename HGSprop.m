@@ -1,43 +1,18 @@
 function [varargout] = HGSprop(species,n,T,P,varargin)
-%**************************************************************************
+% Evaluate mixture properties for the specified amounts.
 %
-% [varargout] = HGSprop(species,n,T,P,varargin)
-%     e.g. [Mm,Cp,Cv,H,S,G,Rg,gamma,a] = HGSprop({'H2' 'O2'},[1 2],300,1)
-%          [H,S] = HGSprop({'H2' 'O2'},[1 2],300,1,'H','S')
-%          [S,H] = HGSprop({'H2' 'O2'},[1 2],300,1,'S','H')
+% :param species: Species names or one-based database indices in composition order.
+% :param n: Amount of each species (mol).
+% :param T: Temperature (K).
+% :param P: Absolute pressure (bar).
+% :param varargin: Optional case-sensitive property keys in the desired output
+%     order.
 %
-%**************************************************************************
-%
-% HGSprop returns the properties of a mixture of gasses
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or code of species
-% n --> [mols] Number of mols per species
-% T --> [K] Temperature
-% P --> [bar] Pressure
-% varargin --> Expected return: 'Mm' 'Cp' 'Cv' 'H' 'S' 'G' 'Rg' 'gamma' 'a'
-%                                If it is empty, all the properties will be
-%                                returned
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% varargout --> Property result
-%                Mm [g/mol]
-%                Cp [kJ/K]
-%                Cv [kJ/K]
-%                H [kJ]
-%                S [kJ/K]
-%                G [kJ]
-%                Rg [kJ/(kg*K)]
-%                gamma 
-%                a [m/s]
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: One scalar per requested key. With no keys the output order is Mm
+%     (g/mol), Cp and Cv (kJ/K), H (kJ), S (kJ/K), G (kJ), Rg (kJ/(kg K)), gamma
+%     (dimensionless) and a (m/s).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 %% Checks
 

@@ -1,26 +1,11 @@
 function [Cv] = HGScv(Cp)
-%**************************************************************************
+% Calculate molar heat capacity at constant volume.
 %
-% [Cv] = HGScv(Cp)
+% :param Cp: Molar heat capacity at constant pressure (kJ/(mol K)).
 %
-%**************************************************************************
-%
-% HGScv calculates the species Constant volume coeficient using constant
-% pressure coeficient
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% Cp --> [kJ/(mol*K)] Constant pressure coefficient
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Cv --> [kJ/(mol*K)] Constant volume coefficient
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Molar heat capacity (kJ/(mol K)).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global R
 

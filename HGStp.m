@@ -1,59 +1,21 @@
 function [Tp,species,n,flag] = HGStp(species,n0,type,V0,P,options)
-%**************************************************************************
+% Find the adiabatic reaction temperature at fixed pressure and inlet enthalpy.
 %
-% [Tp,species,n,flag] = HGStp(species,n0,type,V0,P,options)
+% :param species: Species names or one-based database indices in composition order.
+% :param n0: Initial amount of each species (mol). Include candidate products at
+%     zero mol.
+% :param type: 'T' for inlet temperature or 'H' for total inlet enthalpy.
+% :param V0: Inlet temperature (K) or total enthalpy (kJ), according to type.
+% :param P: Absolute pressure (bar).
+% :param options: Optional secant solver settings. xmin and xmax bound the root,
+%     maxiter limits iterations, and epsx and epsy set tolerances on the root and
+%     residual.
 %
-%**************************************************************************
-% 
-% HGStp calculates the reaction temperature considering 
-% dissociation, and the products composition in equilibrium
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or code of species 
-% n0 --> [mols] Number of mols of each species
-%        usually, the number of mol of the products will be zero
-% type --> Entry type that defines the state of the input. 
-%          It can be 'T' or 'H'
-% V0 --> Value of type:'T'   V0=T [K] input temperature
-%                      'H'   V0=H [kJ] input enthalpy
-% P --> [bar] Pressure
-% options --> (OPTIONAL) Structure with the options for the secant method. 
-%                 .xmin [K] Temperature minimum for the solver;
-%                 .xmax [K] Temperature maximum for the solver;
-%                 .maxiter Max iterations for the solver;
-%                 .epsx Diferential T where the solver reachs the solution;
-%                 .epsy Diferential S where the solver reachs the solution;
-%                 .fchange T difference where secant method is
-%                          changed by bisection method;
-%                 .type Select between: 'Frozen' for frozen flow
-%                                       'Shifting' for shifting flow
-%                 .info Detailed info == 1; No info == 0.
-%                 .maxrange Max range to fit in a parabola
-%                 .dTp Improve the velocity with the approximation of
-%                 parabola. +- dTp
-%           For instance, by default:
-%           options=struct('xmin',300,'xmax',5000,'maxiter',50,'epsx',0.1,'epsy',0.5,'fchange',5,'type','Shifting','info',0,'dTp',100)
-%
-% Outputs: 
-%--------------------------------------------------------------------------
-% Tp --> [K] Exit temperature
-% n --> [mols] Species resultant mols
-% species --> String or code of species
-% flag --> Solver error detection: 
-%                 1  Solver has reached the solution
-%                -1  Solver failed. Maximum iterations
-%                -2  Solver failed. Initial sign change not found
-%
-%**************************************************************************
-% Examples:
-% HGStp({'H2','O2','H2O','H','O','OH'}, [2 1 0 0 0 0] , 'T', 400, 10)
-% HGStp({'H2','O2','H2O','H','O','OH'}, [2 1 0 0 0 0] , 'H', 3.1, 10)
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Temperature (K), species, amounts (mol) and solver status. The status
+%     flag is 1 on convergence, -1 at the iteration limit and -2 if the root is not
+%     bracketed.
+
+% By Caleb Fuster, Manel Soria and Arnau Miró
 
 % type = 'H' or 'T'
 if type~='H' && type~='T'

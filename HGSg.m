@@ -1,28 +1,13 @@
 function [G] = HGSg(S,H,T)
-%**************************************************************************
+% Calculate molar Gibbs energy as H minus T times S.
 %
-% [G] = HGSg(S,H,T)
+% :param S: Molar entropy (kJ/(mol K)).
+% :param H: Molar enthalpy (kJ/mol).
+% :param T: Temperature (K).
 %
-%**************************************************************************
-%
-% HGSg calculates the species free Gibbs energy using enthalpy, enthropy 
-% and temperature
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% S --> [kJ/(mol*K)] Entropy
-% H --> [kJ/mol] Enthalpy
-% T --> [K] Temperature
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% G --> [kJ/mol] Free Gibbs energy
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Molar Gibbs energy (kJ/mol).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 G = H - T*S; % [kJ/mol]
 

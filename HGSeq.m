@@ -1,32 +1,17 @@
 function [species,n,Gmin] = HGSeq(species,n0,T,P,options)
-%**************************************************************************
+% Minimise Gibbs energy at fixed temperature and pressure while conserving each element.
 %
-% [species,n,deltaG] = HGSeq(species,n,T,P,options)
+% :param species: Species names or one-based database indices in composition order.
+% :param n0: Initial amount of each species (mol). Include candidate products at
+%     zero mol.
+% :param T: Temperature (K).
+% :param P: Absolute pressure (bar).
+% :param options: Optional fmincon options. Defaults to the interior-point algorithm
+%     with TolX = 1e-8.
 %
-%**************************************************************************
-%
-% HGSeq calculates the species mols equilibrium at a certain temperature
-% and pressure
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or code of species
-% n0 --> [mol] Initial mixture
-% T --> [K] Temperature.
-% P --> [bar] Pressure
-% options --> Options for fmincon (OPTIONAL)
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% species --> String or code of species
-% n --> [mol] Final mixture
-% Gmin --> [kJ] Minimum Gibbs free energy
-%
-% *************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Species, equilibrium amounts (mol) and minimum total Gibbs energy (kJ).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 %% Checks
 spec = length(species);

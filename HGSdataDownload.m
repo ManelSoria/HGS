@@ -1,47 +1,9 @@
 function HGSdataDownload(dbfname)
-%**************************************************************************
+% Fetch the Burcat data, construct species records and save the database.
 %
-% HGSdataDownload
-%
-%**************************************************************************
-%
-% HGSdataDownload obtains data from BURCAT page and converts it in HGSdata
-% database that will be used in the HGS 2.X functions.
-% http://garfield.chem.elte.hu/Burcat/THERM.DAT
-% HGSdata structure is formed by:
-%               .name Contains all the species names
-%               .state Contains the state of the species
-%               .lim Contains de limits of the Burcat coeficients
-%                       lim(ii,1) [K] Lowest temperature limit
-%                       lim(ii,2) [K] Temperature where it changes between
-%                                       LV and HV
-%                       lim(ii,3) [K] Highest temperature limit
-%               .spec Contains the elements of this species (Max. 4)
-%               .nspec Contains the elemnt number of this species
-%               .HV Contains the Burcat coeficients for the temperature
-%                       range beetween lim(ii,2) and lim(ii,3)
-%               .LV Contains the Burcat coeficients for the temperature
-%                       range beetween lim(ii,1) and lim(ii,2)
-%               .Mm Contains the molar mass of the species
-%               .ena Contains the elements of this species 
-%               .nat Contains the elemnt number of this species
-%               .comb Contains the names of the mixtures
-%               .cspec Contains the species that forms the mixture
-%               .cper Contains the species percentage that forms the
-%                        mixture
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Creates HGSdata.mat
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :param dbfname: Destination MAT file path.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 clear global HGSdata;
 

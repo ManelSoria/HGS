@@ -1,55 +1,23 @@
 function [Tp,species,n,flag] = HGSeqcond(species,n0,type,V0,P,Fro_Shift,options)
-%**************************************************************************
+% Solve for a temperature at specified enthalpy or entropy.
 %
-% [Tp,species,n,flag] = HGSeqcond(species,n0,type,V0,P,options)
+% :param species: Species names or one-based database indices in composition order.
+% :param n0: Initial amount of each species (mol). Include candidate products at
+%     zero mol.
+% :param type: 'H' for total enthalpy or 'S' for total entropy.
+% :param V0: Target enthalpy (kJ) or entropy (kJ/K).
+% :param P: Absolute pressure (bar).
+% :param Fro_Shift: Composition model, 'Frozen' or 'Shifting' (local equilibrium).
+%     Defaults to shifting.
+% :param options: Optional secant solver settings. xmin and xmax bound the root,
+%     maxiter limits iterations, and epsx and epsy set tolerances on the root and
+%     residual.
 %
-%**************************************************************************
-% 
-% HGSeqcond computes temperature and reaction products that satisfy one of
-% the following conditions
-% if type=='H', the temperature Tp satisfies the condition H(Tp) = V0
-% if type=='S', the temperature Tp satisfies the condition S(Tp) = V0
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> Species name, ids are also accpeted as entry
-% n0 --> [mols] Number of mols of each species
-% type --> Entry type. It coould be 'H' or 'S'
-% V0 --> Entry that should be for type:'H'   V0=H [kJ]
-%                                      'S'   V0=S [kJ/K]
-% P --> [bar] Mixture pressure
-% options --> Structure with the options for the secant method. 
-%                 .xmin [K] Temperature minimum for the solver;
-%                 .xmax [K] Temperature maximum for the solver;
-%                 .maxiter Max iterations for the solver;
-%                 .epsx Diferential T where the solver reachs the solution;
-%                 .epsy Diferential S where the solver reachs the solution;
-%                 .fchange T difference where secant method is
-%                          changed by bisection method;
-%                 .type Select between: 'Frozen' for frozen flow
-%                                       'Shifting' for shifting flow
-%                 .info Detailed info == 1; No info == 0.
-%                 .maxrange Max range to fit in a parabola
-%                 .dTp Improve the velocity with the approximation of
-%                 parabola. +- dTp
-%           struct('xmin',300,'xmax',6000,'maxiter',50,'epsx',0.1,'epsy',0.5,'fchange',5,'maxrange',1500,
-%                   'type','Shifting','info',0,'dTp',100)
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Tp --> [K] Exit temperature
-% n --> [mols] Species resultant mols
-% species --> String or numbers of species
-% flag --> Solver error detection: 
-%                 1  Solver has reached the solution
-%                -1  Solver failed. Maximum iterations
-%                -2  Solver failed. Initial sign change not found
-%
-% *************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Temperature (K), species, amounts (mol) and solver status. The status
+%     flag is 1 on convergence, -1 at the iteration limit and -2 if the root is not
+%     bracketed.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 
 if type~='H' && type~='S'

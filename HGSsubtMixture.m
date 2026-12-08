@@ -1,25 +1,9 @@
 function  HGSsubtMixture(name)
-%**************************************************************************
+% Remove a named mixture from the global database.
 %
-% HGSsubtMixture(name)
-%
-%**************************************************************************
-%
-% HGSsubtMixture eliminates a mixture from the HGSdata database
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% name --> Name of the mixture f.e. 'Air'
-% 
-% Outputs:
-%--------------------------------------------------------------------------
-% HGSdata update
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :param name: Existing mixture name.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global HGSdata; HGSload
 

@@ -1,27 +1,11 @@
 function  HGSaddMixture(name,species,percent)
-%**************************************************************************
+% Register a mixture in the global database.
 %
-% HGSaddMixture(name,species,percent)
-%
-%**************************************************************************
-%
-% HGSaddMixture add a mixture to the HGSdata database
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% name --> Name of the mixture f.e. 'Air'
-% species --> species from the mixture f.e. {,...}
-% percent --> Percentage of each species in the mixture [,...]
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% HGSdata update
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :param name: New mixture name.
+% :param species: Cell array of component names.
+% :param percent: Mole percentages in component order.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global HGSdata; HGSload
 

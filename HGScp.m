@@ -1,27 +1,12 @@
 function [Cp] = HGScp(a,T)
-%**************************************************************************
+% Calculate molar heat capacity at constant pressure.
 %
-% [Cp] = HGScp(a,T)
+% :param a: NASA polynomial coefficients for the applicable temperature interval.
+% :param T: Temperature (K).
 %
-%**************************************************************************
-%
-% HGScp calculates the species Constant pressure coeficient using Burcat
-% coeficients  and temperature
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% a --> Burcat coefficients
-% T --> [K] Temperature
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Cp --> [kJ/(mol*K)] Constant pressure coeficient
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Molar heat capacity (kJ/(mol K)).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global R; HGSr;
 

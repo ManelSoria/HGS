@@ -1,26 +1,11 @@
 function  HGSfind(name,complete)
-%**************************************************************************
+% Print species and mixtures whose names contain a substring.
 %
-% HGSfind(name,complete)
-%
-%**************************************************************************
-%
-% HGSfind finds the species and the mixtures that contain the string name.
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% name --> String to be found
-% complete --> Prints the complete name if complete = 1
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Command Window Print
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :param name: Case-sensitive search string.
+% :param complete: Optional. Set to 1 to search complete species names. The default
+%     is 0.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 
 global HGSdata; HGSload

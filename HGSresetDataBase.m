@@ -1,24 +1,7 @@
-%**************************************************************************
-%
-% HGSdataRebuild
-%
-%**************************************************************************
-% 
-% HGSdataRebuild regenerates all the data abd. This is the function to call
-% if you suspect problems with your data base file.
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% HGSdata is regenerated
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC 
+% Rebuild the database from the active editor file location. This script clears the workspace, prompts before replacing HGSdata.mat, then adds RP1 and Air7921.
+
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 clear all;
 

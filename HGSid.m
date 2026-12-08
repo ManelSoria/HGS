@@ -1,25 +1,11 @@
 function [id] = HGSid(species)
-%**************************************************************************
+% Look up species and mixture indices.
 %
-% [id] = HGSid(species)
+% :param species: Species names or one-based database indices in composition order.
 %
-%**************************************************************************
-% 
-% HGSid finds the id of the species to improve the velocity of the code
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or numbers of species
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% id --> Species id
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: One-based indices in input order. Numeric inputs are returned directly.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 
 if isnumeric(species)

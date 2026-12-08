@@ -16,3 +16,5 @@ TFM_examples/RP1_TFM.m
 TFM_examples/TestMininm.m
 TFM_examples/Vulcain2_analysis_TFM.m
 DATA_7_coef.txt
+
+docs/_build/

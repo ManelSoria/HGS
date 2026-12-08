@@ -1,27 +1,12 @@
 function [H] = HGSh(a,T)
-%**************************************************************************
+% Calculate molar enthalpy.
 %
-% [H] = HGSh(a,T)
+% :param a: NASA polynomial coefficients for the applicable temperature interval.
+% :param T: Temperature (K).
 %
-%**************************************************************************
-% 
-% HGSh calculates the enthalpy of a species using his Burcat coeficients and
-% temperature
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% a --> Burcat coefficients
-% T --> [K] Temperature
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% H --> [kJ/mol] Enthalpy
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Molar enthalpy (kJ/mol).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 global R; HGSr
 

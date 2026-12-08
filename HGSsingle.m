@@ -1,34 +1,15 @@
 function [Res] = HGSsingle(species,property,T,P)
-%**************************************************************************
+% Evaluate one thermodynamic property of a species.
 %
-% [Res] = HGSsingle(species,property,T,P)
+% :param species: One species name or index.
+% :param property: Case-sensitive key: 'Mm', 'cp', 'cv', 'h', 's' or 'g'.
+% :param T: Temperature (K).
+% :param P: Absolute pressure (bar).
 %
-%**************************************************************************
-%
-% HGSsingle returns the property of a species
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% species --> String or numbers of species
-% property --> Property requested (see below)
-% T --> [K] Temperature
-% P --> [bar] Pressure
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Res --> Property result
-%           Mm [g/mol]
-%           cp [kJ/(mol*K)]
-%           cv [kJ/(mol*K)]
-%           h [kJ/mol]
-%           s [kJ/(mol*K)]
-%           g [kJ/mol]
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Scalar on a molar basis: Mm (g/mol), cp, cv or s (kJ/(mol K)), or h or g
+%     (kJ/mol).
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 
 code = zeros(7,1); 

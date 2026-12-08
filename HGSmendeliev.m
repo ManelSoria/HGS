@@ -1,25 +1,10 @@
 function [Mendeleiev] = HGSmendeliev
-%**************************************************************************
+% Look up elemental molar masses.
 %
-% [Mendeleiev] = HGSmendeliev
 %
-%**************************************************************************
-% 
-% HGSmendeliev returns an array with the molar mass of each element
-% Periodic table data: https://www.ptable.com/?lang=es
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-%
-% Outputs:
-%--------------------------------------------------------------------------
-% Mendeleiev --> [g/mol] Molar mass of each substance of the periodic table
-%
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Structure keyed by element symbol with values in g/mol.
+
+% By Caleb Fuster, Manel Soria and Arnau MirÃ³
 
 
 Mendeleiev.H = 1.008;

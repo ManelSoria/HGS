@@ -1,29 +1,11 @@
 function [eln,elq] = HGSelements(name)
-%**************************************************************************
+% Read the elemental composition of a species.
 %
-% HGSelements(name)
+% :param name: One species name or index.
 %
-%**************************************************************************
-%
-% HGSelements returns the elements present in the species name and their
-% number
-%
-%**************************************************************************
-% Inputs:
-%--------------------------------------------------------------------------
-% name --> Name or code of the species
-%
-% Outputs:
-% eln --> List with the name of the elements present in the species
-% elq --> Vector with their quantities
-%--------------------------------------------------------------------------
-% Examples:
-% [a,b]=HGSelements('H2O');
-% [a,b]=HGSelements(2247);
-%**************************************************************************
-% *HGS 2.1
-% *By Caleb Fuster, Manel Soria and Arnau Miró
-% *ESEIAAT UPC    
+% :returns: Element symbols and corresponding atom counts per molecule.
+
+% By Caleb Fuster, Manel Soria and Arnau Miró
 
 if isnumeric(name)
     id=name;
