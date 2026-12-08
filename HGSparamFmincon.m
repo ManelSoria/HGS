@@ -20,33 +20,26 @@ b = [];
 
 
 %% Equality: Aeq*x=beq.
-% Mass conservation of elemts must be complished
-Elem = {};
-for ii=1:spec
-    for jj = 1:length(HGSdata.ena{id(ii)})
-        Elem = [Elem; HGSdata.ena{id(ii)}{jj}];
-    end
-end
-
-Elem = unique(Elem);
-Lelem = length(Elem);
-Aeq = zeros(Lelem,spec);
-beq = zeros(Lelem,1);
-
-
-for ii=1:Lelem
+% Reuse the matrix while the ordered species compositions match.
+persistent previousNames previousCounts previousMatrix
+names  = HGSdata.ena(id(:));
+counts = HGSdata.nat(id(:));
+if isempty(previousMatrix) || ~isequal(names,previousNames) || ~isequal(counts,previousCounts)
+    labels = cellfun(@(v) v(:),names,'UniformOutput',false);
+    elements = unique(vertcat(labels{:}));
+    matrix = zeros(numel(elements),spec);
     for jj=1:spec
-        for kk=1:length(HGSdata.ena{id(jj)})
-            if strcmp(HGSdata.ena{id(jj)}{kk},Elem{ii,1})
-                beq(ii,1) = beq(ii,1) + n0(jj)*HGSdata.nat{id(jj)}(kk);
-                Aeq(ii,jj) = HGSdata.nat{id(jj)}(kk);
-            end
+        [~,rows] = ismember(names{jj},elements);
+        for kk=1:numel(rows)
+            matrix(rows(kk),jj) = matrix(rows(kk),jj) + counts{jj}(kk);
         end
     end
+    previousMatrix = matrix;
+    previousNames  = names;
+    previousCounts = counts;
 end
-
-
-
+Aeq = previousMatrix;
+beq = Aeq*n0(:);
 
 %% Lower limit: lb && Upper limit: ub
 
