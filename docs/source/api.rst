@@ -1,6 +1,8 @@
 API reference
 =============
 
+.. mat:currentmodule:: .
+
 Species and mixtures
 --------------------
 
