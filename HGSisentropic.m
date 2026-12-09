@@ -11,14 +11,15 @@ function [Tp,species,n,V2,flag,v2] = HGSisentropic(species,n0,T0,P0,Fro_Shift,ty
 % :param V1: Outlet pressure (bar) or Mach number according to typeexit.
 % :param options1: Optional temperature solver settings.
 % :param options2: Optional pressure solver settings for a specified outlet Mach
-%     number.
+%     number. Defaults: xmin=0.1, xmax=P0, maxiter=50, epsx=0.01, epsy=0.001,
+%     fchange=1 and info=0.
 % :param inlet: Optional vector of inlet entropy, molar mass and enthalpy for a pressure sweep.
 %
 % :returns: Temperature (K), species, amounts (mol), complementary outlet quantity
 %     (Mach for P, pressure in bar for M) and solver status. The status flag is 1 on
-%     convergence, -1 at the iteration limit and -2 if the root is not bracketed. A
-%     failed outer pressure search gives -3 or -4. The sixth output is outlet
-%     velocity (m/s).
+%     convergence, -1 for a failed temperature search and -3 for a failed outer
+%     pressure search. An unbracketed root raises an error. The sixth output is
+%     outlet velocity (m/s).
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
   
@@ -64,11 +65,14 @@ elseif strcmpi(typeexit,'M')
         P0=P0*0.9; 
     end
     % Change options to solve for P, imposing M
-    if ~exist('options2','var') || isempty(options2)
-        options2 = struct('xmin',0.1,'xmax',P0,'maxiter',50,'epsx',0.01,'epsy',0.001,'fchange',1,'info',0);
-    else
-        options2 = UpdateOpt(options2);
+    opt2 = struct('xmin',0.1,'xmax',P0,'maxiter',50,'epsx',0.01,'epsy',0.001,'fchange',1,'info',0);
+    if exist('options2','var') && ~isempty(options2)
+        fields = fieldnames(options2);
+        for ii = 1:length(fields)
+            opt2.(fields{ii}) = options2.(fields{ii});
+        end
     end
+    options2 = opt2;
     % Pressure search, imposing M
     [V2,n,flag] = HGSsecant(@hastobeM,n0,options2);
     % Flag error return
@@ -102,26 +106,6 @@ end
         M1 = vtrial/a;
         zeroM = V1 - M1;
         %fprintf('Pstar=%e Tstar=%e n(3)=%e V1(goal)=%e M=%e \n',Pstar,Tstar,n(3),V1,M1);
-    end
-    
-
-    function opt = UpdateOpt(options)
-        %Overwrite default options with the new ones
-        opt.xmin = 0.1;
-        opt.xmax = P0;
-        opt.maxiter = 50;
-        opt.epsx = 0.01;
-        opt.epsy = 0.001;
-        opt.fchange = 50;
-        opt.info = 1;
-
-        if ~isempty(options)
-            fields = fieldnames(options);
-            for ii = 1:length(fields)
-                opt.(fields{ii}) = options.(fields{ii});
-            end
-        end
-
     end
 
 end

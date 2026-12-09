@@ -132,7 +132,7 @@ Database and species-level counterparts
      - Temperature at specified total enthalpy or entropy. Both accept species names or indices and return temperature, species, amounts and solver status.
    * - ``HGSsecant``
      - ``hgs.secant``
-     - Bracketed root search. Both accept omitted or partial solver settings. An unbracketed root raises a MATLAB error and returns flag -2 in Python.
+     - Bracketed root search. Both accept omitted or partial solver settings with the same defaults. A bracket without a sign change or with a nonfinite residual at an end raises an error. A search fails with flag -1 when the trial value comes within epsx of both bracket ends before the residual meets epsy.
    * - ``HGSparamFmincon``
      - ``hgs_eq.parameters_min``
      - See :ref:`element-balance-constraints` for the solver-specific outputs.

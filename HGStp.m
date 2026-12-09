@@ -12,8 +12,8 @@ function [Tp,species,n,flag] = HGStp(species,n0,type,V0,P,options)
 %     residual.
 %
 % :returns: Temperature (K), species, amounts (mol) and solver status. The status
-%     flag is 1 on convergence, -1 at the iteration limit and -2 if the root is not
-%     bracketed.
+%     flag is 1 on convergence and -1 for a failed search. An unbracketed root
+%     raises an error.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
 
