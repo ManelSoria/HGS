@@ -1,10 +1,15 @@
 function [species,n0] = HGSrebuild(species,n0)
 % Expand named mixtures and sum the amounts of repeated species.
 %
+% Each mixture is expanded where it appears, and a repeated species is merged into
+% its first appearance, so {'RP1','air7921','O2'} gives
+% {'C10H22','C10H18','N2','O2'}.
+%
 % :param species: Species names or one-based database indices in composition order.
 % :param n0: Amount of each input component (mol).
 %
-% :returns: Expanded species and corresponding amounts (mol).
+% :returns: Expanded species and corresponding amounts (mol), in order of first
+%     appearance.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
 
@@ -52,17 +57,10 @@ while jj <= length(species)
    end   
 end
 
-Elem = unique(species);
+% Merge a repeated species into its first appearance.
+[Elem,~,map] = unique(species,'stable');
 if length(Elem) ~= length(species)
-    n = zeros(1,length(Elem));
-    for ii = 1:length(species)
-        for jj = 1:length(Elem)
-            if strcmp(Elem{jj},species{ii})
-                n(jj) = n(jj) + n0(ii);
-            end
-        end  
-    end
-    n0 = n;
+    n0 = accumarray(map(:),n0(:)).';
     species = Elem;
 end
 

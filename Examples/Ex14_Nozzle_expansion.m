@@ -44,7 +44,7 @@ set(gca,'FontSize',18)
 %%
 figure
 hold on
-plot(P,n(3,:)./sum(n(:,3)),'LineWidth',2)
+plot(P,n(3,:)./sum(n,1),'LineWidth',2)
 set ( gca, 'xdir', 'reverse' )
 title('H2O fraction versus P')
 xlabel('P [bar]')

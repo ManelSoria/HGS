@@ -1,4 +1,4 @@
-% Rebuild the database from the active editor file location. This script clears the workspace, prompts before replacing HGSdata.mat, then adds RP1 and Air7921.
+% Rebuild the database from the active editor file location. This script clears the workspace, prompts before replacing HGSdata.mat, then adds RP1 and air7921.
 
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
@@ -29,7 +29,7 @@ HGSdataDownload(databasefile); % Downloads and saves BURCAT data base
 % add mixtures
 
 HGSaddMixture('RP1'    ,{'C10H22', 'C10H18'},[61.25, 38.75]); fprintf('RP1 appended \n');
-HGSaddMixture('Air7921',{'N2', 'O2'},[79, 21]); fprintf('Air7921 appended \n');
+HGSaddMixture('air7921',{'N2', 'O2'},[79, 21]); fprintf('air7921 appended \n');
 
 global HGSdata
 
