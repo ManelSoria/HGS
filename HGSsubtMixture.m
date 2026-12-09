@@ -14,6 +14,10 @@ try
 catch
     error('Ups,.. this name is not used in HGSdata')
 end
+% Only a mixture can be removed, not a species.
+if id <= length(HGSdata.Mm)
+    error('HGSsubtMixture: <%s> is a species, not a mixture',name);
+end
 
 del = id - length(HGSdata.Mm);
 

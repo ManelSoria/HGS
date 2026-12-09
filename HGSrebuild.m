@@ -32,6 +32,10 @@ if ischar(species)
    species = {species};
 end
 
+% Rows, so that column inputs index like row inputs below.
+species = reshape(species,1,[]);
+n0 = reshape(n0,1,[]);
+
 
 jj = 1;
 while jj <= length(species)

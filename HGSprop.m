@@ -103,12 +103,8 @@ if code(10)
     end
     for ii=1:spec
         if T < HGSdata.lim(id(ii),1) || T > HGSdata.lim(id(ii),3)
-           lim(1,1) = HGSdata.lim(id(ii),1);
-           lim(1,3) = HGSdata.lim(id(ii),3);
-           
-           name = id(ii);
-           error('HGSsingle: Ups... Temperature (%f) is not between the limits (%f - %f) for %d.(Use HGSfind to know the element)',...
-                                                  T                        ,lim(1,1),lim(1,3)  ,name)
+           error('HGSprop: Ups... Temperature (%f) is not between the limits (%f - %f) for <%s>',...
+                 T,HGSdata.lim(id(ii),1),HGSdata.lim(id(ii),3),HGSdata.name{id(ii)})
         end  
 
         if T <= HGSdata.lim(id(ii),2)

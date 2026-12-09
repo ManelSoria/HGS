@@ -7,7 +7,7 @@ function [Cv] = HGScv(Cp)
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
 
-global R
+global R; HGSr
 
 Cv = Cp - R;  
 

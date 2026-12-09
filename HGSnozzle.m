@@ -15,7 +15,14 @@ function  [species,n,T,v,M,A,F,Isp] = HGSnozzle(species,n0,T0,P0,P,Pa,Fro_Shift)
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
 
+global HGSdata; HGSload
 [id] = HGSid(species);
+
+% Rebuild mixtures so that the rows of n match the returned species.
+if max(id) > length(HGSdata.Mm)
+   [species,n0] = HGSrebuild(species,n0);
+   [id] = HGSid(species);
+end
 
 % Total mass
 [S,mm,H] = HGSprop(id,n0,T0,P0,'S','Mm','H');
@@ -23,9 +30,15 @@ inlet = [S,mm,H];
 m=sum(n0)*mm*1e-3; % kg/s
 g0 = 9.807;
 
-if ~strcmp(Fro_Shift,'Shifting') && ~strcmp(Fro_Shift,'Frozen')
-    error('Your variable Fro_Shift is no one accepted by this function. Only Frozen and Shifting are accepted')
+% A misspelled composition model must not fall back to either one.
+if ~strcmpi(Fro_Shift,'Shifting') && ~strcmpi(Fro_Shift,'Frozen')
+    error('HGSnozzle: Fro_Shift <%s> not understood; use Shifting or Frozen',Fro_Shift);
 end
+
+% Preallocate
+np = numel(P);
+T = zeros(1,np); n = zeros(numel(id),np); M = zeros(1,np); v = zeros(1,np);
+A = zeros(1,np); F = zeros(1,np); Isp = zeros(1,np);
 
 for ii=1:length(P)
     fprintf('P = %f,  %i /%i \n',P(ii),ii,length(P))

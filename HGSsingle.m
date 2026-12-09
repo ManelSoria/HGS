@@ -53,8 +53,8 @@ if code(7)
     if T < HGSdata.lim(id,1) || T > HGSdata.lim(id,3)
         lim(1,1) = HGSdata.lim(id,1);
         lim(1,3) = HGSdata.lim(id,3);
-        name = species;
-        error('HGSsingle: Ups... Temperature is not between the limits (%.2fK-%.2fK) for %s',lim(1,1),lim(1,3),name)
+        name = HGSdata.name{id};
+        error('HGSsingle: Ups... Temperature is not between the limits (%.2fK-%.2fK) for <%s>',lim(1,1),lim(1,3),name)
     end  
 
     if T <= HGSdata.lim(id,2)

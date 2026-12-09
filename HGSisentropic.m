@@ -37,7 +37,7 @@ if ~exist('options1','var') || isempty(options1)
 end
 
 % Rebuild mixtures
-if max(id) >= length(HGSdata.Mm)
+if max(id) > length(HGSdata.Mm)
    [species,n0] = HGSrebuild(species,n0);
    [id] = HGSid(species);
 end
@@ -57,9 +57,19 @@ h1=H1/m;
 if strcmpi(typeexit,'P')
     P1 = V1;
     [Tp,~,n,flag]=HGSeqcond(id,n0,'S',S,V1,Fro_Shift,options1); % Searching T so that S=S0 and P=P1
+    % A failed temperature search returns empty outputs with its flag.
+    if flag ~= 1
+        Tp=[];n=[];V2=[];v2=[];
+        return
+    end
     [a2,H2] = HGSprop(id,n,Tp,P1,'a','H'); % Outlet properties
 
     h2=H2/m;
+    % The expansion must lower the enthalpy to give a real velocity: returns flag=-1 otherwise.
+    if ~isfinite(h1-h2) || h2 > h1
+        Tp=[];n=[];V2=[];v2=[];flag=-1;
+        return
+    end
 
     v2=sqrt(2*1000*(h1-h2)); % Enthalpy must be en J/kg !
 
@@ -87,6 +97,11 @@ elseif strcmpi(typeexit,'M')
     end    
     % T calculation
     [Tp,~,n,flag]=HGSeqcond(id,n,'S',S,V2,Fro_Shift,options1);
+    % A failed temperature search returns empty outputs with its flag.
+    if flag ~= 1
+        Tp=[];n=[];V2=[];v2=[];
+        return
+    end
     if nargout >= 6
         v2 = V1 * HGSprop(id,n,Tp,V2,'a');
     end
