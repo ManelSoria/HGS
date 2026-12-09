@@ -9,6 +9,8 @@ function  HGSaddMixture(name,species,percent)
 
 global HGSdata; HGSload
 
+PERCENT_TOL = 1e-6; % Absolute tolerance (%) on the total of the mixture percentages.
+
 % Check if no species or mixture use the name
 try
     [~] = HGSid(name);  
@@ -35,7 +37,8 @@ if isnumeric(species)
     species = spec;
 end
 
-if ~(sum(percent) == 100)
+% The percentages must add up to 100 within rounding.
+if abs(sum(percent) - 100) > PERCENT_TOL
    error('Ups,... The total percentage is not 100%%') 
 end
 
