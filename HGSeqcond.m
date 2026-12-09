@@ -56,6 +56,10 @@ options = def;
 if ~exist('Fro_Shift','var') || strcmpi(Fro_Shift,'')
     Fro_Shift = 'Shifting';
 end
+% A misspelled composition model must not fall back to either one.
+if ~strcmpi(Fro_Shift,'Shifting') && ~strcmpi(Fro_Shift,'Frozen')
+    error('HGSeqcond: Fro_Shift <%s> not understood; use Shifting or Frozen',Fro_Shift);
+end
 
 %% Secant method resolution
 

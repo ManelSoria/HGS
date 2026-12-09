@@ -27,6 +27,11 @@ function [Tp,species,n,V2,flag,v2] = HGSisentropic(species,n0,T0,P0,Fro_Shift,ty
 global HGSdata; HGSload
 [id] = HGSid(species);
 
+% A misspelled composition model must not fall back to either one.
+if ~strcmpi(Fro_Shift,'Shifting') && ~strcmpi(Fro_Shift,'Frozen')
+    error('HGSisentropic: Fro_Shift <%s> not understood; use Shifting or Frozen',Fro_Shift);
+end
+
 if ~exist('options1','var') || isempty(options1)
    options1 = struct('xmin',300,'xmax',5000,'maxiter',50,'epsx',1,'epsy',10^(ceil(log10(max(n0)))-1)*1e-4,'fchange',25,'maxrange',1500,'info',0,'dTp',100); 
 end
