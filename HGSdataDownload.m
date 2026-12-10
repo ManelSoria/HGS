@@ -23,7 +23,7 @@ end
 % Do NOT try this at home
 
 download = 1;
-wname = 'http://garfield.chem.elte.hu/Burcat/THERM.DAT';
+wname = 'https://respecth.elte.hu/burcat/THERM.DAT';
 fname = 'DATA_7_coef.txt';
 
 if download

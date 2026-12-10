@@ -11,8 +11,8 @@ The original script is developed/maintained by
 [M. Soria](https://directori.upc.edu/directori/dadesPersona.jsp?id=1003031), 
 [A. Miró](https://directori.upc.edu/directori/dadesPersona.jsp?id=1126813), et all.
 
-<span style="color:Aquamarine">NASA polynomials</span> are downloaded from [Burcat mirrors link](http://garfield.chem.elte.hu/Burcat/THERM.DAT)
-check his [documentation](http://garfield.chem.elte.hu/Burcat/Archives/2005.pdf).
+<span style="color:Aquamarine">NASA polynomials</span> are downloaded from [Burcat mirrors link](https://respecth.elte.hu/burcat/THERM.DAT)
+check his [documentation](https://respecth.elte.hu/burcat/Introduction%202005_.pdf).
 
 [Project documentation](https://manelsoria.github.io/HGS/) includes installation, worked examples and the MATLAB and Python API correspondence. [Documentation source](docs/source/index.rst).
 
