@@ -88,16 +88,16 @@ verifyEqual(testCase,double(calls.Count),5);
 end
 
 function testBracketBelowEpsx(testCase)
-% A step residual never meets epsy, so the search fails once the bracket is narrower than epsx.
+% A step residual never meets epsy, so the search stops once the trial value is within epsx of both ends.
 calls = containers.Map('KeyType','double','ValueType','any');
 f = @(x,n) recordCall(calls,x,n,@(x) 2*(x >= 1) - 1);
 options = struct('xmin',0,'xmax',2,'maxiter',1000,'epsx',1e-3,'epsy',0.5,'fchange',1e-9);
 
 [Tp,n,flag] = HGSsecant(f,-1,options);
 
-verifyEqual(testCase,flag,-1);
-verifyEmpty(testCase,Tp);
-verifyEmpty(testCase,n);
+verifyEqual(testCase,flag,1);
+verifyEqual(testCase,Tp,1,'AbsTol',1e-3);
+verifyEqual(testCase,n,Tp);
 verifyLessThan(testCase,double(calls.Count),20);
 end
 

@@ -8,12 +8,12 @@ function [Tp,n,flag] = HGSsecant(f,n0,options)
 %     maxiter limits iterations, and epsx and epsy set tolerances on the root and
 %     residual. Defaults: xmin=300, xmax=4000, maxiter=200, epsx=5, epsy=1,
 %     fchange=50, info=0, dTp=100 and maxrange=1500. The solve succeeds when the
-%     residual is within epsy, and fails when the trial value comes within epsx of
-%     both bracket ends first.
+%     residual is within epsy, or when the trial value comes within epsx of both
+%     bracket ends.
 %
 % :returns: Root, composition at the root and solver status. The status flag is 1 on
-%     convergence and -1 for the iteration limit, a bracket narrower than epsx, a
-%     nonfinite residual or a stalled step. A bracket without a sign change or with
+%     convergence and -1 for the iteration limit, a nonfinite residual or a
+%     stalled step. A bracket without a sign change or with
 %     a nonfinite residual at an end raises an error.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
@@ -151,9 +151,10 @@ for ii=1:maxiter
         n = [];
         return
     end
-    % The trial value is within epsx of both ends while the residual is above epsy: returns flag=-1.
+    % The trial value is within epsx of both ends: returns it as the root, for example Tp=861.51 with flag=1.
     if xc-x1 < epsx && x2-xc < epsx
-        n = [];
+        flag = 1;
+        Tp = xc;
         return
     end
     
