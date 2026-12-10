@@ -22,6 +22,7 @@ function [Tp,species,n,V2,flag,v2] = HGSisentropic(species,n0,T0,P0,Fro_Shift,ty
 %     outlet velocity (m/s).
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
   
 
 global HGSdata; HGSload

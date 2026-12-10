@@ -16,6 +16,7 @@ function [Tp,species,n,flag] = HGStp(species,n0,type,V0,P,options)
 %     raises an error.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 % type = 'H' or 'T'
 if type~='H' && type~='T'

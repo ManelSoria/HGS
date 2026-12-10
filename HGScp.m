@@ -7,6 +7,7 @@ function [Cp] = HGScp(a,T)
 % :returns: Molar heat capacity (kJ/(mol K)).
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 if iscolumn(a)
     a = a.'; % A coefficient vector represents one species.

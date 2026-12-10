@@ -6,6 +6,7 @@ function  HGSfind(name,complete)
 %     is 0.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 
 global HGSdata; HGSload

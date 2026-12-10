@@ -18,6 +18,7 @@ function [Tp,species,n,flag] = HGSeqcond(species,n0,type,V0,P,Fro_Shift,options)
 %     raises an error.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 
 if type~='H' && type~='S'

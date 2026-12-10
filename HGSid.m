@@ -6,6 +6,7 @@ function [id] = HGSid(species)
 % :returns: One-based indices in input order. Numeric inputs are returned directly.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 
 if isnumeric(species)

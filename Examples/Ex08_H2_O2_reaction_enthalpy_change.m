@@ -3,6 +3,7 @@
 % *By Caleb Fuster, Manel Soria and Arnau Miró
 % *ESEIAAT UPC    
 %***********************************************************************************************************
+% Last rev: 10/12/2026
 %
 % Adiabatic H2 / O2 reaction with dissociation
 % (as an example of how HPStp looks for the temperature)

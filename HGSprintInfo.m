@@ -4,6 +4,7 @@ function HGSprintInfo(species)
 % :param species: One species or mixture name or index.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
     global HGSdata; HGSload();
     

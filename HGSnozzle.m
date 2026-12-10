@@ -14,6 +14,7 @@ function  [species,n,T,v,M,A,F,Isp] = HGSnozzle(species,n0,T0,P0,P,Pa,Fro_Shift)
 %     standard gravity (s), in that order.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 global HGSdata; HGSload
 [id] = HGSid(species);

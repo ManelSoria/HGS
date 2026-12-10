@@ -4,6 +4,7 @@ function HGSdataDownload(dbfname)
 % :param dbfname: Destination MAT file path.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 clear global HGSdata;
 

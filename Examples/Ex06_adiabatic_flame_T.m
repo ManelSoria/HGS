@@ -3,6 +3,7 @@
 % *By Caleb Fuster, Manel Soria and Arnau Miró
 % *ESEIAAT UPC 
 %***********************************************************************************************************
+% Last rev: 10/12/2026
 %
 % Adiabatic flame temperature with dissociation
 % this code is an example to understand HGStp

@@ -3,6 +3,7 @@
 % *By Caleb Fuster, Manel Soria and Arnau Miró
 % *ESEIAAT UPC 
 %***********************************************************************************************************
+% Last rev: 10/12/2026
 %
 % H2O equilibrium dissociation for different values of
 %             temperature (T)

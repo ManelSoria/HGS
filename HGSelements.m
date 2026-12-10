@@ -6,6 +6,7 @@ function [eln,elq] = HGSelements(name)
 % :returns: Element symbols and corresponding atom counts per molecule.
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 if isnumeric(name)
     id=name;

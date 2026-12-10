@@ -3,6 +3,7 @@
 % *By Caleb Fuster, Manel Soria and Arnau Miró
 % *ESEIAAT UPC      
 %***********************************************************************************************************
+% Last rev: 10/12/2026
 %
 % Nozzle expansion process.
 % LH2-LOX reaction

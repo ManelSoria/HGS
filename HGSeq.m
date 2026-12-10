@@ -12,6 +12,7 @@ function [species,n,Gmin] = HGSeq(species,n0,T,P,options)
 % :returns: Species, equilibrium amounts (mol) and minimum total Gibbs energy (kJ).
 
 % By Caleb Fuster, Manel Soria and Arnau Miró
+% Last rev: 10/12/2026
 
 %% Checks
 spec = length(species);
