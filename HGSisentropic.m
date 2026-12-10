@@ -112,16 +112,16 @@ end
     function [zeroM,n] = hastobeM(Pstar,n)
         function [zeroS,n] = hastobeS(Tstar,n)
             if strcmpi(Fro_Shift,'Shifting')
-               [species,n,~] = HGSeq(species,n,Tstar,Pstar);
+               [~,n,~] = HGSeq(id,n,Tstar,Pstar);
             end
-            S1 = HGSprop(species,n,Tstar,Pstar,'S'); 
+            S1 = HGSprop(id,n,Tstar,Pstar,'S'); 
             zeroS = (S1 - S);   
         end          
         [Tstar,n,flags] = HGSsecant(@hastobeS,n,options1);
         if flags~=1
             error('uhhh error in hastobeM HGSsecant failed flag=%d \n',flags);
         end
-        [a,H2] = HGSprop(species,n,Tstar,Pstar,'a','H');   
+        [a,H2] = HGSprop(id,n,Tstar,Pstar,'a','H');   
         vtrial=sqrt(2*1000*(h1-H2/m));
         M1 = vtrial/a;
         zeroM = V1 - M1;

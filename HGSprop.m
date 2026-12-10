@@ -160,21 +160,13 @@ end
 
 %% S
 if code(5)
-    s_i = zeros(spec,1);
-    
-    for ii=1:spec
-        s_i(ii) = HGSs(a(ii,:),T,P_i(ii),HGSdata.state{id(ii)});
-    end
-    
+    s_i = HGSs(a,T,P_i,HGSdata.state(id));
     s = dot(n,s_i);
 end
 
 %% G
 if code(6)
-    g_i = zeros(spec,1);
-    for ii=1:spec 
-        g_i(ii) = HGSg(s_i(ii),h_i(ii),T);
-    end
+    g_i = HGSg(s_i,h_i,T);
     g = dot(n,g_i);
 end
 

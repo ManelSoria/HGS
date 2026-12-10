@@ -40,19 +40,14 @@ end
 
 
 function id = find1(name)
-    search = ismember(HGSdata.name(:),name);
-    if combination
-        search1 = ismember(HGSdata.comb(:),name);
-    else
-        search1 = 0;
+    % The first species with that name, otherwise the first mixture, for example 2247 for H2O.
+    id = find(strcmp(HGSdata.name,name),1);
+    if isempty(id) && combination
+        id = ns + find(strcmp(HGSdata.comb,name),1);
     end
-
-    if all(search == 0) && all(search1 == 0)
+    % An unknown name raises an error.
+    if isempty(id)
         error('HGSid:  %s not found in the data base\n',name);
-    elseif ~all(search == 0)
-        id = find(search);
-    else
-        id = ns + find(search1);
     end
 end
 error('uhh ? HGSid wrong data type');
